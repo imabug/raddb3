@@ -54,7 +54,7 @@ class MachineInfoSchema
                         ->label('Install date')
                         ->format('Y-m-d')
                         ->displayFormat('Y-m-d')
-                        ->minDate(fn (Get $get): Get => $get('manuf_date'))
+                        ->minDate(fn (Get $get) => $get('manuf_date'))
                         ->default(null)
                         ->live(),
                     Textarea::make('notes')
