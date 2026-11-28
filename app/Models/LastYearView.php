@@ -19,6 +19,7 @@ class LastYearView extends Model
     {
         return [
             'test_date' => 'datetime',
+            'updated_at' => 'datetime',
         ];
     }
 

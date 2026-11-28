@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Table('thisyear_view', key: 'survey_id')]
+#[Table('thisyear_view', key: 'survey_id', incrementing: false)]
 class ThisYearView extends Model
 {
     use SoftDeletes;
@@ -19,6 +19,7 @@ class ThisYearView extends Model
     {
         return [
             'test_date' => 'datetime',
+            'updated_at' => 'datetime',
         ];
     }
 
