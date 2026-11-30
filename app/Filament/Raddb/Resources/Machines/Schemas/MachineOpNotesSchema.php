@@ -14,7 +14,7 @@ class MachineOpNotesSchema
                 ->schema([
                     TextInput::make('note')
                         ->string()
-                        ->length(255),
+                        ->maxLength(255),
                 ]),
         ];
     }
