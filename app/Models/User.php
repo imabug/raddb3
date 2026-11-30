@@ -40,7 +40,7 @@ class User extends Authenticatable
     /**
      * Relationships
      */
-    public function testDates(): BelongsToMany
+    public function testDate(): BelongsToMany
     {
         return $this->belongsToMany(TestDate::class, 'test_date_users', 'user_id', 'test_date_id')
             ->withTimestamps()

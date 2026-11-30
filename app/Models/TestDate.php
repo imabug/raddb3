@@ -89,7 +89,7 @@ class TestDate extends Model implements HasMedia
         return $this->hasOne(LastYearView::class, 'survey_id');
     }
 
-    public function users(): BelongsToMany
+    public function user(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'test_date_users', 'test_date_id', 'user_id')
             ->withTimestamps()
