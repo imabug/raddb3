@@ -42,7 +42,11 @@ class User extends Authenticatable
      */
     public function testDate(): BelongsToMany
     {
-        return $this->belongsToMany(TestDate::class, 'test_date_users', 'user_id', 'test_date_id')
+        return $this->belongsToMany(
+            related: TestDate::class,
+            table: 'testdate_user',
+            foreignPivotKey: 'user_id',
+            relatedPivotKey: 'testdate_id')
             ->withTimestamps()
             ->using(TestDateUser::class)
             ->chaperone('user', 'testDate');

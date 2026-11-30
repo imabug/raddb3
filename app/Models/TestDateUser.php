@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
-#[Table(incrementing: true)]
+#[Table('testdate_user', key: 'id', incrementing: true)]
 class TestDateUser extends Pivot
 {
     /**
@@ -14,7 +14,7 @@ class TestDateUser extends Pivot
      */
     public function testDate(): BelongsTo
     {
-        return $this->belongsTo(TestDate::class);
+        return $this->belongsTo(TestDate::class, ownerKey: 'testdate_id');
     }
 
     public function user(): BelongsTo

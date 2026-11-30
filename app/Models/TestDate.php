@@ -91,7 +91,11 @@ class TestDate extends Model implements HasMedia
 
     public function user(): BelongsToMany
     {
-        return $this->belongsToMany(User::class, 'test_date_users', 'test_date_id', 'user_id')
+        return $this->belongsToMany(
+            related: User::class,
+            table: 'testdate_user',
+            foreignPivotKey: 'testdate_id',
+            relatedPivotKey: 'user_id')
             ->withTimestamps()
             ->using(TestDateUser::class)
             ->chaperone('user', 'testDate');
