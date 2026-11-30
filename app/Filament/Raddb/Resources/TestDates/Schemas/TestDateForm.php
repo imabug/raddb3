@@ -2,7 +2,9 @@
 
 namespace App\Filament\Raddb\Resources\TestDates\Schemas;
 
+use App\Enums\Role;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -50,6 +52,17 @@ class TestDateForm
                     ->maxLength(16 * 1024)
                     ->default(null)
                     ->columnSpanFull(),
+                Repeater::make('user')
+                    ->relationship()
+                    ->schema([
+                        Select::make('user_id')
+                            ->relationship(
+                                name: 'user',
+                                titleAttribute: 'name',
+                                modifyQueryUsing: fn (Builder $query): Builder => $query->where('role', '<>', Role::FmrResident->value)
+                            )
+                            ->required(),
+                    ]),
             ]);
     }
 }
