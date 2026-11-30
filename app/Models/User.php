@@ -42,6 +42,9 @@ class User extends Authenticatable
      */
     public function testDates(): BelongsToMany
     {
-        return $this->belongsToMany(TestDate::class, 'test_date_users', 'user_id', 'test_date_id');
+        return $this->belongsToMany(TestDate::class, 'test_date_users', 'user_id', 'test_date_id')
+            ->withTimestamps()
+            ->using(TestDateUser::class)
+            ->chaperone('user', 'testDate');
     }
 }
