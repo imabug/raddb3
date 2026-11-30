@@ -28,7 +28,6 @@ return new class extends Migration
                 ->noActionOnUpdate()
                 ->noActionOnDelete();
             $table->timestamps();
-            $table->softDeletes();
         });
     }
 
