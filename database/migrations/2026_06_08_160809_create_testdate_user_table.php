@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('testdate_users', function (Blueprint $table) {
+        Schema::create('testdate_user', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('test_date_id')
+            $table->foreignId('testdate_id')
                 ->unsigned()
                 ->nullable(false)
                 ->index()
@@ -36,6 +36,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('testdate_users');
+        Schema::dropIfExists('testdate_user');
     }
 };
