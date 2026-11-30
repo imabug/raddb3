@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('test_date_users', function (Blueprint $table) {
+        Schema::create('testdate_users', function (Blueprint $table) {
             $table->id();
             $table->foreignId('test_date_id')
                 ->unsigned()
