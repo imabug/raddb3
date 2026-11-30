@@ -51,6 +51,7 @@ class MachineSiteInfoTab
                 TextEntry::make('notes')
                     ->label('Notes: ')
                     ->placeholder('-')
+                    ->alignStart()
                     ->columnSpanFull(),
             ])
             ->columns(2);
