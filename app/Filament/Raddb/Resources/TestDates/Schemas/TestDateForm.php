@@ -52,10 +52,13 @@ class TestDateForm
                     ->maxLength(16 * 1024)
                     ->default(null)
                     ->columnSpanFull(),
-                Repeater::make('user')
+                Repeater::make('testDateUser')
+                    ->label('Testers')
                     ->relationship()
                     ->schema([
                         Select::make('user_id')
+                            ->label('Physicist')
+                            ->inlineLabel()
                             ->relationship(
                                 name: 'user',
                                 titleAttribute: 'name',
