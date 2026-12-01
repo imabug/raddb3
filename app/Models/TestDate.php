@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
@@ -99,6 +100,11 @@ class TestDate extends Model implements HasMedia
             ->withTimestamps()
             ->using(TestDateUser::class)
             ->chaperone('user', 'testDate');
+    }
+
+    public function testDateUser(): HasMany
+    {
+        return $this->hasMany(TestDateUser::class, foreignKey: 'testdate_id');
     }
 
     /**
