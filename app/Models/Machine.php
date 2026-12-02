@@ -242,22 +242,26 @@ class Machine extends Model implements HasMedia
         return Attribute::make(
             get: function ($value, $attributes) {
                 $today = CarbonImmutable::today();
-                $testDate = TestDate::without('machine')
+                $t = TestDate::without('machine')
                     ->where('machine_id', $attributes['id'])
                     ->latest()
-                    ->first()
-                    ->test_date;
-                $days = $testDate->diff($today)->format('%a');
-                if ($days < 335) {
-                    $status = ($testDate > $today) ? Status::Scheduled : Status::Current;
-                } elseif (($days >= 335) && ($days < 365)) {
-                    $status = Status::Due30d;
-                } elseif (($days >= 365) && ($days < 395)) {
-                    $status = Status::Overdue13m;
-                } elseif ($days > 395) {
-                    $status = Status::Overdue;
+                    ->first();
+                if (is_null($t)) {
+                    return Status::Pending;
                 } else {
-                    $status = Status::NeedInfo;
+                    $testDate = $t->test_date;
+                    $days = $testDate->diff($today)->format('%a');
+                    if ($days < 335) {
+                        $status = ($testDate > $today) ? Status::Scheduled : Status::Current;
+                    } elseif (($days >= 335) && ($days < 365)) {
+                        $status = Status::Due30d;
+                    } elseif (($days >= 365) && ($days < 395)) {
+                        $status = Status::Overdue13m;
+                    } elseif ($days > 395) {
+                        $status = Status::Overdue;
+                    } else {
+                        $status = Status::NeedInfo;
+                    }
                 }
 
                 return $status;
