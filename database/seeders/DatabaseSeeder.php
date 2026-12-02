@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             ManufacturerSeeder::class,
             ModalitySeeder::class,
             TestTypeSeeder::class,
+            UserSeeder::class,
         ]);
 
         // User::factory(10)->create();
