@@ -22,6 +22,10 @@ class TestDateInfolist
                 TextEntry::make('notes')
                     ->placeholder('-')
                     ->columnSpanFull(),
+                TextEntry::make('user.name')
+                    ->label('Tested by:')
+                    ->inlineLabel()
+                    ->listWithLineBreaks(),
             ]);
     }
 }
