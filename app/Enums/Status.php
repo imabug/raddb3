@@ -29,6 +29,7 @@ enum Status: string implements HasColor, HasDescription, HasIcon, HasLabel
     case Overdue13m = 'Overdue < 13 months';
     case Overdue = 'Overdue > 13 months';
     case Scheduled = 'Scheduled, not tested yet';
+    case Pending = 'Survey pending';
 
     public function getColor(): string|array|null
     {
@@ -44,6 +45,7 @@ enum Status: string implements HasColor, HasDescription, HasIcon, HasLabel
             self::Overdue13m => Color::Orange,
             self::Overdue => 'danger',
             self::Scheduled => 'info',
+            self::Pending => Color::Purple,
         };
     }
 
@@ -61,6 +63,7 @@ enum Status: string implements HasColor, HasDescription, HasIcon, HasLabel
             self::Overdue13m => 'Overdue < 13 months',
             self::Overdue => 'Overdue > 13 months',
             self::Scheduled => 'Scheduled, not tested yet',
+            self::Pending => 'Survey pending',
         };
     }
 
@@ -78,6 +81,7 @@ enum Status: string implements HasColor, HasDescription, HasIcon, HasLabel
             self::Overdue13m => Heroicon::ExclamationCircle,
             self::Overdue => Heroicon::ExclamationTriangle,
             self::Scheduled => Heroicon::CalendarDays,
+            self::Pending => Heroicon::HandRaised,
         };
     }
 
