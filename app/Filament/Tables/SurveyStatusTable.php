@@ -3,6 +3,7 @@
 namespace App\Filament\Tables;
 
 use App\Models\Machine;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
@@ -63,6 +64,7 @@ class SurveyStatusTable
                     ->relationship('facility', 'facility'),
                 SelectFilter::make('modality')
                     ->relationship('modality', 'modality'),
+                // TODO: Filter base on survey_status would be a nice feature
             ])
             ->deferFilters(false)
             ->groups([
@@ -76,7 +78,9 @@ class SurveyStatusTable
             ->defaultPaginationPageOption(50)
             ->extremePaginationLinks()
             ->headerActions([
-                //
+                Action::make('createSurvey')
+                    ->label('Add survey')
+                    ->url(fn (): string => route('filament.raddb.resources.test-dates.create')),
             ])
             ->recordActions([
                 //
