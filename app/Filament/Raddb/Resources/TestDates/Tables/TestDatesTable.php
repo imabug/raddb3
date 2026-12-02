@@ -56,13 +56,14 @@ class TestDatesTable
                     ->url(
                         fn (Model $record): string => route('filament.raddb.resources.machines.view', ['record' => $record->machine_id]),
                     ),
-                TextColumn::make('testType.test_type')
-                    ->searchable(),
+                TextColumn::make('testType.test_type'),
                 TextColumn::make('test_date')
-                    ->dateTime('Y-m-d H:i:s')
+                    ->dateTime('Y-m-d')
                     ->sortable(),
                 TextColumn::make('accession')
                     ->searchable(),
+                TextColumn::make('notes')
+                    ->wrap(),
             ])
             ->defaultSort('test_date', direction: 'asc')
             ->filters([
