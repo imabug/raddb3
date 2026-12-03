@@ -11,6 +11,8 @@ class TestDateInfolist
     {
         return $schema
             ->components([
+                TextEntry::make('id')
+                    ->label('Survey ID'),
                 TextEntry::make('machine.description')
                     ->label('Machine'),
                 TextEntry::make('testType.test_type')
