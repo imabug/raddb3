@@ -14,8 +14,7 @@ class ListTestDates extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make()
-                ->label('Add new survey'),
+            CreateAction::make()->label('Add survey'),
             AddReportAction::make(),
         ];
     }
