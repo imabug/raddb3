@@ -66,9 +66,8 @@ class Untested extends Page implements HasTable
                 'xl' => 3,
                 '2xl' => 4,
             ])
-            ->paginated([10, 50, 100, 'all'])
+            ->paginated([10, 50, 100])
             ->defaultPaginationPageOption(50)
-            ->extremePaginationLinks()
             ->headerActions([
                 Action::make('createSurvey')
                     ->label('Add survey')
