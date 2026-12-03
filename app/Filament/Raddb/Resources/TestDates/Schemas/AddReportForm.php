@@ -2,7 +2,6 @@
 
 namespace App\Filament\Raddb\Resources\TestDates\Schemas;
 
-use App\Models\TestDate;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -14,11 +13,13 @@ class AddReportForm
         return [
             TextInput::make('surveyId')
                 ->label('Survey ID')
-                ->integer(true)
+                ->required()
                 ->default(function ($record) {
-                    return $record->id;
+                    return $record->id ?? null;
                 })
-                ->exists(TestDate::class, 'id'),
+                ->integer(true)
+                ->numeric()
+                ->exists('test_dates', 'id'),
             SpatieMediaLibraryFileUpload::make('surveyReport')
                 ->disk('SurveyReports')
                 ->collection('survey_reports')
