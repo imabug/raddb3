@@ -18,13 +18,11 @@ class SurveyScheduleViewInfolist
                     ->placeholder('-')
                     ->columnSpanFull(),
                 TextEntry::make('prevSurveyId')
-                    ->numeric()
                     ->placeholder('-'),
                 TextEntry::make('prevSurveyDate')
                     ->dateTime()
                     ->placeholder('-'),
                 TextEntry::make('currSurveyId')
-                    ->numeric()
                     ->placeholder('-'),
                 TextEntry::make('currSurveyDate')
                     ->dateTime()
