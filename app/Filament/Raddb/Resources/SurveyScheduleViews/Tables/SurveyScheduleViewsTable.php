@@ -2,8 +2,10 @@
 
 namespace App\Filament\Raddb\Resources\SurveyScheduleViews\Tables;
 
+use App\Filament\Raddb\Resources\TestDates\Actions\AddReportAction;
 use App\Models\TestDate;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
 use Filament\Support\Enums\IconPosition;
 use Filament\Support\Icons\Heroicon;
@@ -92,6 +94,13 @@ class SurveyScheduleViewsTable
                             );
                     }),
             ])
-            ->deferFilters(false);
+            ->deferFilters(false)
+            ->headerActions([
+                Action::make('createSurvey')
+                    ->label('Add survey')
+                    ->url(fn (): string => route('filament.raddb.resources.test-dates.create')),
+                AddReportAction::make(),
+
+            ]);
     }
 }
