@@ -3,7 +3,7 @@
 namespace App\Filament\Raddb\Resources\SurveyScheduleViews\Pages;
 
 use App\Filament\Raddb\Resources\SurveyScheduleViews\SurveyScheduleViewResource;
-use Filament\Actions\EditAction;
+use App\Filament\Raddb\Resources\TestDates\Actions\AddReportAction;
 use Filament\Resources\Pages\ViewRecord;
 
 class ViewSurveyScheduleView extends ViewRecord
@@ -13,7 +13,7 @@ class ViewSurveyScheduleView extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
-            // EditAction::make(),
+            AddReportAction::make(),
         ];
     }
 }
