@@ -70,11 +70,12 @@ class Untested extends Page implements HasTable
             ->defaultPaginationPageOption(50)
             ->extremePaginationLinks()
             ->headerActions([
+                Action::make('createSurvey')
+                    ->label('Add survey')
+                    ->url(fn (): string => route('filament.raddb.resources.test-dates.create')),
                 //
             ])
             ->recordActions([
-                Action::make('create')
-                    ->url(fn (): string => route('filament.raddb.resources.test-dates.create')),
             ])
             ->toolbarActions([
             ]);
