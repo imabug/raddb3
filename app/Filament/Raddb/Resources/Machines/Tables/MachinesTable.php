@@ -66,8 +66,7 @@ class MachinesTable
                     ->searchable(),
                 TextColumn::make('serial_number'),
                 TextColumn::make('room'),
-                TextColumn::make('age')
-                    ->sortable(),
+                TextColumn::make('age'),
             ])
             ->groups([
                 Group::make('facility.facility')
