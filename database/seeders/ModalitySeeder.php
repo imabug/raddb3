@@ -12,8 +12,8 @@ class ModalitySeeder extends Seeder
 
     /**
      * Array of modalities to seed the table with
-     * 
-     * @var array $modalities
+     *
+     * @var array
      */
     protected $modalities = [
         'Portable',
@@ -38,7 +38,10 @@ class ModalitySeeder extends Seeder
         'Mammography workstation',
         'Printer',
         'Dose calibrator',
+        'Cabinet X-ray system',
+        'Blood irradiator',
     ];
+
     /**
      * Run the database seeds.
      */
