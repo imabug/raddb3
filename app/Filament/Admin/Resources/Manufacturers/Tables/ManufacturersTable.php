@@ -18,7 +18,9 @@ class ManufacturersTable
     {
         return $table
             ->columns([
-                TextColumn::make('id'),
+                TextColumn::make('id')
+                    ->label('ID')
+                    ->sortable(),
                 TextColumn::make('manufacturer')
                     ->sortable()
                     ->searchable(),

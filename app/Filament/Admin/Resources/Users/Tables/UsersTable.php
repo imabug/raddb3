@@ -17,6 +17,9 @@ class UsersTable
     {
         return $table
             ->columns([
+                TextColumn('id')
+                    ->label('ID')
+                    ->sortable(),
                 TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('email')

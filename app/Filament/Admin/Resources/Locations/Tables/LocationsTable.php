@@ -20,7 +20,9 @@ class LocationsTable
     {
         return $table
             ->columns([
-                TextColumn::make('id'),
+                TextColumn::make('id')
+                    ->label('ID')
+                    ->sortable(),
                 TextColumn::make('location')
                     ->searchable(),
             ])

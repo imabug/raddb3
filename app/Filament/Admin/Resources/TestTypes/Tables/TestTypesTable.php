@@ -18,6 +18,9 @@ class TestTypesTable
     {
         return $table
             ->columns([
+                TextColumn::make('id')
+                    ->label('ID')
+                    ->sortable(),
                 TextColumn::make('test_type')
                     ->searchable(),
                 TextColumn::make('deleted_at')
