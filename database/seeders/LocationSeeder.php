@@ -12,10 +12,9 @@ class LocationSeeder extends Seeder
 
     /**
      * Array of locations to seed the database with
-     * 
-     * @var array $locations
+     *
+     * @var array
      */
-
     protected $locations = [
         // Inactive facilities/locations
         1 => [
@@ -77,6 +76,7 @@ class LocationSeeder extends Seeder
             'Ultrasound',
             'Endoscopy',
             'Bronchoscopy',
+            'Blood Bank',
         ],
         // MUSC Shawn Jenkins Children's Hospital
         4 => [
