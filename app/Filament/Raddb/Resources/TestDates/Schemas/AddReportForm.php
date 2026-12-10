@@ -28,9 +28,10 @@ class AddReportForm
                 ->preserveFilenames()
                 ->moveFiles()
                 ->customProperties([
-                    'hash' => function (TemporaryUploadedFile $file): string {
-                        return hash_file('sha512', $file->getRealPath(), false);
-                    },
+                    // TODO: Figure out how to calculate the file hash
+                    // 'hash' => function (TemporaryUploadedFile $file): string {
+                    //     return hash_file('sha512', $file->getRealPath(), false);
+                    // },
                 ]),
         ];
     }
