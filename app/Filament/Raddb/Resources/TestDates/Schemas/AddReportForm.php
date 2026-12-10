@@ -13,10 +13,12 @@ class AddReportForm
         return [
             TextInput::make('surveyId')
                 ->label('Survey ID')
+                ->autofocus()
                 ->required()
                 ->default(function ($record) {
                     return $record->id ?? null;
                 })
+                ->live(onBlur: true, debounce: 500)
                 ->integer(true)
                 ->numeric()
                 ->exists('test_dates', 'id'),
