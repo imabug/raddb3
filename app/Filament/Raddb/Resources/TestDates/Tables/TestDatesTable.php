@@ -32,6 +32,8 @@ class TestDatesTable
             ->columns([
                 TextColumn::make('id')
                     ->label('Survey ID')
+                    ->searchable()
+                    ->sortable()
                     ->icon(function ($state): ?BackedEnum {
                         // Display an icon if a survey report is available
                         $t = TestDate::find($state);
