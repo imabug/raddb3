@@ -105,6 +105,8 @@ class LocationSeeder extends Seeder
             'OR',
             'Ultrasound',
             'Pain Management',
+            'Ambulatory Surgical Center',
+            'WAMP B',
         ],
         // MUSC Health North Charleston
         7 => [
