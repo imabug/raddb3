@@ -2,7 +2,6 @@
 
 namespace App\Filament\Raddb\Resources\TestDates\Schemas;
 
-use App\Enums\Role;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -62,7 +61,6 @@ class TestDateForm
                             ->relationship(
                                 name: 'user',
                                 titleAttribute: 'name',
-                                modifyQueryUsing: fn (Builder $query): Builder => $query->where('role', '<>', Role::FmrResident->value)
                             )
                             ->required(),
                     ]),
