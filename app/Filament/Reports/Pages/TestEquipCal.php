@@ -16,6 +16,8 @@ class TestEquipCal extends Page implements HasTable
 {
     use InteractsWithTable;
 
+    protected static ?string $title = 'Test equpment caibration dates';
+
     protected string $view = 'filament.reports.pages.test-equip-cal';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedWrenchScrewdriver;
