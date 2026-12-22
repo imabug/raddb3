@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Reports\Pages\AnnRepDashboard;
+use App\Filament\Reports\Pages\MammoContExp;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -34,6 +35,7 @@ class ReportsPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Reports/Pages'), for: 'App\Filament\Reports\Pages')
             ->pages([
                 AnnRepDashboard::class,
+                MammoContExp::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Reports/Widgets'), for: 'App\Filament\Reports\Widgets')
             ->widgets([
