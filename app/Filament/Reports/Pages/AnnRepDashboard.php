@@ -2,6 +2,11 @@
 
 namespace App\Filament\Reports\Pages;
 
+use App\Filament\Reports\Widgets\AnnRepMachineFacilities;
+use App\Filament\Reports\Widgets\AnnRepMachineModality;
+use App\Filament\Reports\Widgets\AnnRepMachinesNew;
+use App\Filament\Reports\Widgets\AnnRepMachinesRemoved;
+use App\Filament\Reports\Widgets\AnnRepSurveyType;
 use App\Models\TestDate;
 use Filament\Forms\Components\Select;
 use Filament\Pages\Dashboard as BaseDashboard;
@@ -14,6 +19,8 @@ class AnnRepDashboard extends BaseDashboard
     use HasFiltersForm;
 
     protected int|string|array $columnSpan = 'full';
+
+    protected static ?string $title = 'Radiological Equipment Database Annual Report';
 
     public function getColumns(): int|array
     {
@@ -49,5 +56,17 @@ class AnnRepDashboard extends BaseDashboard
                     ])
                     ->columns(1),
             ]);
+    }
+
+    // Only display these widgets
+    public function getWidgets(): array
+    {
+        return [
+            AnnRepMachinesNew::class,
+            AnnRepMachinesRemoved::class,
+            AnnRepSurveyType::class,
+            AnnRepMachineFacilities::class,
+            AnnRepMachineModality::class,
+        ];
     }
 }
